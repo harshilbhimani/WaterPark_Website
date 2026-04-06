@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Transactions - Splash Waterpark{% endblock %}
+{% block content %}
+<h1>🧾 Transaction Details (Last 50)</h1>
+<div class="table-container">
+    <table id="transactions-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date/Time</th>
+                <th>Adults</th>
+                <th>Children</th>
+                <th>Mobile</th>
+                <th>Total ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>{{ booking.adults }}</td>
+                <td>{{ booking.children }}</td>
+                <td>{{ booking.mobile }}</td>
+                <td>${{ "%.2f"|format(booking.total) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p>Total Bookings: {{ bookings|length }}</p>
+<a href="{{ url_for('home') }}" class="btn-primary">← Back to Home</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Services - Splash Waterpark{% endblock %}
+{% block content %}
+<h1>Services</h1>
+<div class="services-grid">
+    <div class="card">
+        <h3>Help Desk</h3>
+        <p>+1-555-WATERPARK | help@splash.com</p>
+    </div>
+    <div class="card">
+        <h3>Locker Rental</h3>
+        <p>$5/day - Zone F</p>
+    </div>
+    <div class="card">
+        <h3>Food Outlets</h3>
+        <p>5 locations across park</p>
+    </div>
+    <div class="card">
+        <h3>Security</h3>
+        <p>24/7 patrols. See <a href="{{ url_for('security') }}">Security page</a>.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Rides - Splash Waterpark{% endblock %}
+{% block content %}
+<h1>All Rides</h1>
+<button id="refresh-crowd">Refresh Live Crowd</button>
+<div class="rides-grid">
+    {% for ride in rides %}
+    <div class="ride-card">
+        <h3>{{ ride.name }}</h3>
+        <p>{{ ride.desc }} ({{ ride.location }})</p>
+        <div class="crowd-container">
+            <div class="crowd-bar" data-crowd="{{ ride.crowd }}"></div>
+            <span class="crowd-text">{{ ride.crowd }}% Crowd</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

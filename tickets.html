@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tickets - Splash Waterpark{% endblock %}
+{% block content %}
+<h1>Online Ticket Booking</h1>
+<p>Adult: ${{ prices.adult }} | Child: ${{ prices.child }}</p>
+<form method="POST" id="booking-form">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.adults.label(class="form-label") }}
+        {{ form.adults(class="form-input") }}
+    </div>
+    <div class="form-group">
+        {{ form.children.label(class="form-label") }}
+        {{ form.children(class="form-input") }}
+    </div>
+    <div class="form-group">
+        {{ form.mobile.label(class="form-label") }}
+        {{ form.mobile(class="form-input", placeholder="+1-XXX-XXX-XXXX") }}
+    </div>
+    <div id="total-display">$0.00</div>
+    {{ form.submit(class="btn-primary") }}
+</form>
+<div id="booking-success" class="modal" style="display:none;">
+    <p>Ticket SMS sent to your mobile! Check your phone.</p>
+</div>
+{% endblock %}

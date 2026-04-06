@@ -1,0 +1,37 @@
+/* Append transactions table styles */
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 1rem;
+}
+
+#transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#transactions-table th,
+#transactions-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+#transactions-table th {
+    background: linear-gradient(45deg, #00796b, #00bcd4);
+    color: white;
+    font-weight: 600;
+}
+
+#transactions-table tr:hover {
+    background: rgba(0,121,107,0.1);
+    transform: scale(1.01);
+}
+
+/* Existing styles remain above */
